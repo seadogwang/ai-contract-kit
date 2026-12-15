@@ -1,0 +1,170 @@
+{
+  "name": "my-project",
+  "workspace": ".",
+  "roles": {
+    "api": "api",
+    "backend": "backend",
+    "engine": "engine",
+    "umbrella": "umbrella",
+    "contractRepo": "engine",
+    "contractModule": "contract"
+  },
+  "scan": {
+    "ref": "origin/main",
+    "snapshotDir": "./contract-snapshots",
+    "outDir": "./contract-out",
+    "repos": {
+      "api": {
+        "kind": "java",
+        "api": true
+      },
+      "backend": {
+        "kind": "java",
+        "migrations": "src/main/resources/db/migration",
+        "javaMigrations": "src/main/java/db/migration"
+      },
+      "engine": {
+        "kind": "java",
+        "contractModule": "contract"
+      },
+      "transfer": {
+        "kind": "java"
+      },
+      "frontend": {
+        "kind": "front"
+      },
+      "docs": {
+        "kind": "docs"
+      },
+      "umbrella": {
+        "kind": "umbrella"
+      }
+    },
+    "api": {
+      "contractsDir": "src/test/resources/contracts",
+      "planeLabels": {
+        "service": "service",
+        "management": "management"
+      },
+      "authRules": [],
+      "idempotencyRules": [],
+      "idempotencyBusinessKeys": ["requestId", "eventId", "idempotencyKey"],
+      "undocumentedPathPattern": "^/(health|metrics)",
+      "dynamicRoutes": {},
+      "dynamicRouteDtoTypes": {}
+    },
+    "messages": {
+      "topics": [],
+      "topicMatchers": {},
+      "outboxes": [],
+      "retryPolicy": {},
+      "optionalGapChannels": [],
+      "webhook": {
+        "files": {
+          "envelope": "",
+          "signature": "",
+          "service": ""
+        },
+        "sourceTopic": "",
+        "consumerGroup": "",
+        "enabledProperty": "",
+        "algorithm": "",
+        "securityNotes": []
+      }
+    },
+    "lineage": {
+      "repos": ["api", "backend", "engine", "transfer"],
+      "flows": []
+    },
+    "db": {
+      "namePrefixes": [],
+      "dictionaryTables": [],
+      "genericKeyColumns": [],
+      "ignoreJoinColumns": [],
+      "tenantColumns": [],
+      "ignoreTablePrefixes": [],
+      "knownColumnDiffs": {}
+    },
+    "docs": {
+      "dictionary": "data-dictionary.md",
+      "apiReference": "",
+      "errorCodes": "",
+      "fieldTrace": ""
+    },
+    "contract": {
+      "label": "contract",
+      "registryPath": ""
+    },
+    "rules": {
+      "catalog": "",
+      "mapping": {},
+      "serviceOwnedEnums": [],
+      "timezoneProperty": "",
+      "exceptionsPath": "",
+      "normalizationRegistry": "",
+      "schemaTest": {
+        "repo": "",
+        "path": ""
+      },
+      "contractRegistryLabel": ""
+    }
+  },
+  "checks": {
+    "api": {
+      "apiDir": "api",
+      "docsDir": "docs",
+      "contractDir": "api/src/test/resources/contracts",
+      "reference": "docs/api-reference.md",
+      "external": "docs/api-reference-external.md",
+      "errors": "docs/reference/error-codes.md",
+      "lock": "docs/api-contract-lock.json",
+      "coverage": "docs/api-contract-coverage.json",
+      "prefix": "/api/v1",
+      "errorCodePattern": "\\bAPI-\\d{4}\\b",
+      "contractPaths": ["src/main/java", "src/test/resources/contracts"],
+      "anchor": {
+        "repo": "api",
+        "branch": "main"
+      },
+      "baseRef": "origin/main",
+      "fieldsGenerator": {
+        "command": "mvn",
+        "args": ["test", "-Dtest=ApiFieldsTest", "-Dcontract.fields.write=true"],
+        "cwd": "."
+      }
+    },
+    "contractConsistency": {
+      "serviceOwnedEnums": [],
+      "siblingRepos": ["api", "backend", "engine", "transfer"],
+      "ruleFiles": {},
+      "exceptionsReadme": ""
+    },
+    "codeNormalization": {
+      "registry": "checks/code-normalization.json",
+      "migrations": "backend/src/main/resources/db/migration",
+      "ruleFile": "",
+      "exceptionsReadme": ""
+    },
+    "logging": {
+      "ruleFile": "",
+      "exceptionsReadme": "",
+      "errorCode": {
+        "enumName": "ApiErrorCode",
+        "literalPattern": "[A-Z]{2,}-\\d{4}",
+        "docsPath": "docs/reference/error-codes.md"
+      },
+      "responseTypes": ["ApiResponse", "ErrorResponse"],
+      "mdc": {}
+    },
+    "gate": {
+      "hooksDir": ".contract/gate/hooks",
+      "exceptions": ".contract/gate/exceptions.json",
+      "exceptionsReadme": "",
+      "secretRulePrefix": "SECRET",
+      "secretBasis": "",
+      "secretAdvice": "",
+      "backendOrigin": "",
+      "baseRef": "origin/main"
+    }
+  }
+}

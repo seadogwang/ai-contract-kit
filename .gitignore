@@ -1,0 +1,8 @@
+node_modules/
+out/
+snapshots/
+local/
+*.local.json
+*.log
+.tmp/
+

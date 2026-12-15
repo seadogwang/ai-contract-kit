@@ -1,0 +1,17 @@
+{
+  "name": "ai-contract-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Contract, schema and field-lineage scanning toolkit for multi-repository Java systems.",
+  "bin": {
+    "aicontract": "./bin/aicontract.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/cli.test.mjs test/config.test.mjs src/tools/config.test.mjs src/tools/check-api-contract-fields.test.mjs src/tools/check-backend-rules.test.mjs src/tools/check-code-normalization.test.mjs src/tools/check-contract-anchor.test.mjs src/tools/check-contract-consistency.test.mjs src/tools/check-flyway-migrations.test.mjs src/tools/check-logging-exception.test.mjs src/tools/api-contract.test.mjs src/pipeline/tests/pipeline.test.mjs"
+  }
+}
