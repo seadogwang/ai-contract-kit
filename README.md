@@ -1,5 +1,7 @@
 # AI Contract Kit
 
+[![test](https://github.com/seadogwang/ai-contract-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/seadogwang/ai-contract-kit/actions/workflows/ci.yml)
+
 跨仓契约与字段血缘工具集：用一个入口完成代码/数据库/API/消息/枚举扫描，生成契约文档和字段级血缘，并运行一组可复用的检查器。
 
 这个仓库是从一组分散的检查脚本和一次性扫描流水线中整理出来的独立工具。它不依赖某个业务仓库才能启动；项目之间的仓库、路径和角色由一份 JSON 配置描述。
