@@ -22,6 +22,12 @@ const CHECK_TOOLS = [
     description: 'Code-value normalization checks (NG-R1..NG-R7).',
   },
   {
+    name: 'validity',
+    aliases: ['expiry'],
+    file: 'check-validity.mjs',
+    description: 'Checks validity/expiry boundary rules from a configured rule module.',
+  },
+  {
     name: 'flyway',
     aliases: ['flyway-migrations'],
     file: 'check-flyway-migrations.mjs',

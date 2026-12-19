@@ -165,6 +165,10 @@
       "secretAdvice": "",
       "backendOrigin": "",
       "baseRef": "origin/main"
+    },
+    "validity": {
+      "module": "validity-rules.mjs",
+      "repos": ["api", "backend", "engine", "transfer"]
     }
   }
 }

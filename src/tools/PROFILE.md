@@ -114,3 +114,23 @@ listed in its `backendRules` example above.
 The pipeline-specific fields (`scan.messages`, `scan.lineage`, `scan.rules`,
 `scan.db`, etc.) are documented in
 [`../pipeline/PROFILE.md`](../pipeline/PROFILE.md).
+
+## Validity / expiry rules
+
+The `validity` check uses an external rule module. Paths are resolved from the
+config file's directory; when `repos` is omitted, all `kind: "java"` entries in
+`scan.repos` are scanned.
+
+```json
+{
+  "checks": {
+    "validity": {
+      "module": "validity-rules.mjs",
+      "repos": ["api", "backend", "engine", "transfer"]
+    }
+  }
+}
+```
+
+The rule module API, context helpers, output and exit codes are documented in
+[VALIDITY_RULES.md](VALIDITY_RULES.md).

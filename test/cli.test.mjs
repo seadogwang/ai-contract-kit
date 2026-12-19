@@ -34,7 +34,7 @@ test('exposes the unified entry point metadata', (t) => {
 
   const help = run(['--help'], cwd);
   assert.equal(help.status, 0);
-  for (const expected of ['scan', 'check', 'contract-consistency', 'api-reference', 'api-contract']) {
+  for (const expected of ['scan', 'check', 'contract-consistency', 'api-reference', 'api-contract', 'validity']) {
     assert.match(help.stdout, new RegExp(expected.replaceAll('-', '\\-')));
   }
 
@@ -42,6 +42,7 @@ test('exposes the unified entry point metadata', (t) => {
   assert.equal(checks.status, 0);
   assert.match(checks.stdout, /code-normalization/);
   assert.match(checks.stdout, /flyway/);
+  assert.match(checks.stdout, /validity/);
 });
 
 test('fails closed with actionable messages for missing input', (t) => {
@@ -63,4 +64,3 @@ test('fails closed with actionable messages for missing input', (t) => {
   assert.equal(badConfig.status, 2);
   assert.match(badConfig.stderr, /Config file not found/);
 });
-

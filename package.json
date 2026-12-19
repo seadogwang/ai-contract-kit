@@ -12,6 +12,6 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test test/cli.test.mjs test/config.test.mjs src/tools/config.test.mjs src/tools/check-api-contract-fields.test.mjs src/tools/check-backend-rules.test.mjs src/tools/check-code-normalization.test.mjs src/tools/check-contract-anchor.test.mjs src/tools/check-contract-consistency.test.mjs src/tools/check-flyway-migrations.test.mjs src/tools/check-logging-exception.test.mjs src/tools/api-contract.test.mjs src/pipeline/tests/pipeline.test.mjs"
+    "test": "node --test test/cli.test.mjs test/config.test.mjs src/tools/config.test.mjs src/tools/check-api-contract-fields.test.mjs src/tools/check-backend-rules.test.mjs src/tools/check-code-normalization.test.mjs src/tools/check-validity.test.mjs src/tools/check-contract-anchor.test.mjs src/tools/check-contract-consistency.test.mjs src/tools/check-flyway-migrations.test.mjs src/tools/check-logging-exception.test.mjs src/tools/api-contract.test.mjs src/pipeline/tests/pipeline.test.mjs"
   }
 }

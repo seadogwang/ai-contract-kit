@@ -83,6 +83,7 @@ aicontract check flyway --repo <backend> --target HEAD --candidate HEAD
 
 - `contract-consistency`：跨仓同名枚举常量差异、C02 Locale 检查和 C05 SQL 检查。
 - `code-normalization`：NG-R1 到 NG-R7 的编码归一检查。
+- `validity`：按 profile 中的规则模块检查有效期/过期时间的跨模块一致性和业务边界。
 - `flyway`：已发布迁移不可变性、版本连续性和命名检查。
 - `api-fields`：代码反射得到的 API 字段清单与权威文档对照。
 - `api-reference`：路由清单与权威/外部 API 文档对照。
@@ -96,6 +97,11 @@ aicontract check flyway --repo <backend> --target HEAD --candidate HEAD
 ```bash
 node src/tools/check-api-reference.mjs --api-dir ... --docs-dir ... --contract-dir ...
 ```
+
+`validity` 的业务规则不内置在公开包中；把项目有效期约定写成规则模块，并在
+`checks.validity.module` 配置。规则模块 API 见
+[VALIDITY_RULES.md](src/tools/VALIDITY_RULES.md)，可运行的模板见
+[examples/validity-rules.example.mjs](examples/validity-rules.example.mjs)。
 
 ## 配置
 
